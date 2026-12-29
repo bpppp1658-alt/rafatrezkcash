@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدمات الشحن ودفع الفواتير من مكان واحد برعاية 𝕽a𝖋𝖆𝖙 𝕽𝖊𝖟𝖐</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-2: #10b981;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(225, 29, 72, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .item:last-child { margin-bottom: 0; }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button, a.btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:active, a.btn:active { transform: scale(0.98); }
+
+    .btn-copy {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .btn-link {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      width: 100%;
+      justify-content: center;
+      background: var(--accent-2);
+      color: #052e16;
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 14px;
+    }
+
+    .bank-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">تحويلات • شحن • فواتير</div>
+      <h1>خدمات الشحن ودفع الفواتير من مكان واحد برعاية 𝕽a𝖋𝖆𝖙 𝕽𝖊𝖟𝖐</h1>
+      <p class="subtitle">اختر وسيلة الدفع المناسبة وانسخ البيانات بضغطة واحدة، ثم أرسل الإيصال للتأكيد.</p>
+    </div>
+
+    <div class="warn">
+      <strong>تنبيه مهم:</strong> تأكد من التحويل إلى الأرقام والحسابات المعلنة في هذه الصفحة فقط، واحتفظ بصورة الإيصال لإرسالها وتأكيد العملية.
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">📱 محافظ فودافون كاش</h2>
+
+      <div class="item">
+        <div class="label">الرقم الأساسي</div>
+        <div class="value">01097578536</div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('01097578536')">نسخ الرقم</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="label">رقم إضافي 1</div>
+        <div class="value">01019806857</div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('01019806857')">نسخ الرقم</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="label">رقم إضافي 2</div>
+        <div class="value">01032945569</div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('01032945569')">نسخ الرقم</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">⚡ إنستا باي (InstaPay) — على رقم 01097578536</h2>
+
+      <div class="item">
+        <div class="label">حساب إنستا باي 1</div>
+        <div class="value">rafatrezk41@instapay</div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('rafatrezk41@instapay')">نسخ العنوان</button>
+          <a class="btn btn-link" href="https://ipn.eg/S/rafatrezk41/instapay/5k63oH" target="_blank" rel="noopener">فتح رابط InstaPay</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="label">حساب إنستا باي 2 (CIB)</div>
+        <div class="value">rafatrezkcib@instapay</div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('rafatrezkcib@instapay')">نسخ العنوان</button>
+          <a class="btn btn-link" href="https://ipn.eg/S/rafatrezkcib/instapay/6EUK4I" target="_blank" rel="noopener">فتح رابط InstaPay</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">🏦 الحسابات البنكية</h2>
+
+      <div class="item">
+        <div class="label">بنك مصر</div>
+        <div class="bank-meta">
+          <div><strong>الاسم:</strong> <span dir="ltr">RAFAAT REZK YAQOB</span></div>
+          <div><strong>رقم الحساب:</strong> <span dir="ltr">7410383000004405</span></div>
+          <div><strong>IBAN:</strong> <span dir="ltr">EG340002074107410383000004405</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('7410383000004405')">نسخ رقم الحساب</button>
+          <button class="btn-copy" onclick="copyText('EG340002074107410383000004405')">نسخ IBAN</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="label">بنك CIB</div>
+        <div class="bank-meta">
+          <div><strong>الاسم:</strong> <span dir="ltr">RAFAT REZK</span></div>
+          <div><strong>رقم الحساب:</strong> <span dir="ltr">100076702197</span></div>
+          <div><strong>IBAN:</strong> <span dir="ltr">EG950010001700000100076702197</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn-copy" onclick="copyText('100076702197')">نسخ رقم الحساب</button>
+          <button class="btn-copy" onclick="copyText('EG950010001700000100076702197')">نسخ IBAN</button>
+        </div>
+      </div>
+    </div>
+
+    <a
+      class="btn btn-wa"
+      href="https://wa.me/201097578536?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%AA%D9%85%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%88%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%A7%D9%84%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%20%D9%84%D9%84%D8%AA%D8%A3%D9%83%D9%8A%D8%AF."
+      target="_blank"
+      rel="noopener"
+    >
+      إرسال إيصال التحويل على واتساب
+    </a>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <script>
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      showToast();
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+  </script>
+</body>
+</html>
